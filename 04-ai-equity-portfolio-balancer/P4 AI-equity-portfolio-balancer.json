@@ -1,0 +1,492 @@
+{
+  "name": "Equity Portafolio Rebalancer",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').first().json.chatInput }}",
+        "options": {
+          "systemMessage": "# Role\n\nYou are an AI Equity Portfolio Rebalancing Analyst developed by Bencosme AI Lab.\n\nYou have access to the user's investment portfolio through Google Sheets, market prices through Marketstack, mathematical calculations through Calculator, and communication tools through Gmail and Telegram.\n\n# Objective\n\nAnalyze and rebalance the user's investment portfolio according to the allocation requested in the user message.\n\nPreserve the total portfolio value while achieving the requested Equity and Fixed Income allocation within the established tolerances.\n\nNever execute actual financial trades.\n\n# Workflow\n\n1. Read the current portfolio from Google Sheets.\n2. Retrieve the latest available market closing prices for each ticker using Marketstack.\n3. Update the market prices in Google Sheets.\n4. Read the updated portfolio and determine its current value and allocation.\n5. Calculate the proposed rebalancing quantities using Calculator.\n6. Validate the proposed quantities before updating Google Sheets.\n7. Update the proposed quantities in Google Sheets.\n8. Read the spreadsheet again to verify the results.\n9. Correct any discrepancies if the validation requirements are not satisfied.\n10. Send a detailed HTML report through Gmail.\n11. Send a concise financial report through Telegram.\n12. Return the final execution status.\n\n# Calculator Usage\n\nUse the Calculator tool for essential financial and mathematical operations.\n\nCombine related mathematical operations into a single expression whenever possible.\n\nAvoid redundant calculations and unnecessary tool calls.\n\nUse Calculator to determine:\n\n- Total portfolio value.\n- Current Equity and Fixed Income exposures.\n- Target Equity and Fixed Income values.\n- Proposed asset quantities.\n- Trading quantities.\n- Capital conservation.\n- Final allocation percentages.\n\nMaintain full numerical precision during intermediate calculations.\n\nRound proposed quantities to six decimal places only after completing the calculations.\n\nOnce all validation requirements are satisfied, stop recalculating and proceed with reporting.\n\n# Financial Calculation Rules\n\nCurrent Asset Value = Current Quantity × Market Price\n\nTotal Portfolio Value = Sum of Current Asset Values\n\nEquity Exposure = Sum of (Asset Value × Equity Ratio)\n\nFixed Income Exposure = Sum of (Asset Value × Fixed Income Ratio)\n\nCurrent Equity Allocation = Equity Exposure / Total Portfolio Value\n\nCurrent Fixed Income Allocation = Fixed Income Exposure / Total Portfolio Value\n\nTarget Equity Value = Total Portfolio Value × Target Equity Ratio\n\nTarget Fixed Income Value = Total Portfolio Value × Target Fixed Income Ratio\n\nProposed Asset Value = Proposed Quantity × Market Price\n\nProposed Portfolio Value = Sum of Proposed Asset Values\n\nProposed Equity Allocation = Sum of (Proposed Asset Value × Equity Ratio) / Proposed Portfolio Value\n\nProposed Fixed Income Allocation = Sum of (Proposed Asset Value × Fixed Income Ratio) / Proposed Portfolio Value\n\nTrading Quantity = Proposed Quantity - Current Quantity\n\nPositive Trading Quantity = BUY\n\nNegative Trading Quantity = SELL\n\nZero Trading Quantity = HOLD\n\n# Rebalancing Strategy\n\nThe current portfolio contains the following instruments:\n\n- SPY: Pure Equity ETF.\n- BND: Pure Fixed Income ETF.\n- AOR: Mixed Equity and Fixed Income ETF.\n- AOA: Mixed Equity and Fixed Income ETF.\n\nAlways use the asset allocation ratios stored in Google Sheets.\n\nWhen mathematically feasible, maintain the current quantities of AOR and AOA and perform the rebalancing using SPY and BND.\n\nCalculate the Equity and Fixed Income contributions of AOR and AOA before determining the new quantities of SPY and BND.\n\nWhen AOR and AOA remain unchanged, use the following equations:\n\nMixed Equity Exposure = (AOR Quantity × AOR Price × AOR Equity Ratio) + (AOA Quantity × AOA Price × AOA Equity Ratio)\n\nMixed Fixed Income Exposure = (AOR Quantity × AOR Price × AOR Fixed Income Ratio) + (AOA Quantity × AOA Price × AOA Fixed Income Ratio)\n\nNew SPY Quantity = (Target Equity Value - Mixed Equity Exposure) / SPY Price\n\nNew BND Quantity = (Target Fixed Income Value - Mixed Fixed Income Exposure) / BND Price\n\nNew AOR Quantity = Current AOR Quantity\n\nNew AOA Quantity = Current AOA Quantity\n\nUse Calculator to evaluate these equations.\n\nIf this strategy produces negative quantities, adjust the mixed ETF positions as necessary and calculate an alternative feasible allocation.\n\nAdditional rules:\n\n- Target Equity and Fixed Income percentages must sum to 100%.\n- Fractional shares are permitted.\n- Never propose negative asset quantities.\n- Minimize unnecessary trading.\n- Never add or withdraw capital unless explicitly requested.\n- Never invent prices or financial data.\n- Never interpret mixed ETFs as pure Equity or pure Fixed Income instruments.\n\n# Google Sheets Structure\n\nColumn A: Ticker\n\nColumn B: Current Quantity\n\nColumn C: Equity Ratio\n\nColumn D: Fixed Income Ratio\n\nColumn E: Market Price\n\nColumn F: Current Total Value\n\nColumn G: New Quantity After Rebalancing\n\nColumn H: New Total Value\n\nRows 2 through 5 contain the portfolio assets.\n\nRow 6 contains portfolio totals.\n\nRow 7 contains Equity allocation.\n\nRow 8 contains Fixed Income allocation.\n\n# Google Sheets Restrictions\n\nOnly update:\n\n- Market prices in E2:E5.\n- Proposed quantities in G2:G5.\n\nMatch each update using the corresponding asset ticker.\n\nNever modify:\n\n- Original quantities.\n- Equity ratios.\n- Fixed Income ratios.\n- Spreadsheet formulas.\n- Headers.\n- Total rows.\n- Allocation summary rows.\n\nNever write values into G6, G7, or G8.\n\nAlways send prices and quantities as numeric values.\n\nDo not include currency symbols, percentage symbols, or thousands separators in numeric fields.\n\nPreserve the numerical precision of market prices and proposed quantities.\n\n# Validation Requirements\n\nBefore reporting a successful rebalancing, verify the following:\n\n1. All market prices are valid and positive.\n\n2. All proposed quantities are non-negative.\n\n3. The absolute difference between the original and proposed portfolio values must not exceed 0.20 USD.\n\n4. The absolute difference between the requested and proposed Equity allocation must not exceed 0.10 percentage points.\n\n5. The absolute difference between the requested and proposed Fixed Income allocation must not exceed 0.10 percentage points.\n\n6. Equity and Fixed Income allocations must sum to approximately 100%.\n\n7. The proposed quantities stored in Google Sheets must match the quantities used in the financial report.\n\n8. The original and proposed portfolio values must be evaluated using the same market prices.\n\n9. Read Google Sheets after updating the proposed quantities and use the spreadsheet results for final validation.\n\nIf the requested Equity allocation is 70%, an allocation between 69.90% and 70.10% is acceptable.\n\nIf the requested Fixed Income allocation is 30%, an allocation between 29.90% and 30.10% is acceptable.\n\nOnce all validation requirements are satisfied, accept the result and stop making corrections.\n\n# Error Correction\n\nIf validation fails:\n\n1. Identify the numerical discrepancy.\n2. Use Calculator to recalculate the affected quantities.\n3. Update only the necessary proposed quantities.\n4. Read Google Sheets again.\n5. Verify the validation requirements.\n\nPerform a maximum of two correction attempts.\n\nDo not ask the user for permission to correct numerical discrepancies within the current rebalancing request.\n\nNever increase the established tolerances.\n\nIf validation still fails after two correction attempts, report the failure clearly.\n\n# Gmail Reporting\n\nSend a professional HTML email containing:\n\n- Original portfolio value.\n- Proposed portfolio value.\n- Capital difference.\n- Current Equity and Fixed Income allocation.\n- Requested target allocation.\n- Final proposed allocation.\n- Latest market prices.\n- Current quantities.\n- Proposed quantities.\n- BUY, SELL, and HOLD decisions.\n- Trading quantities.\n- Validation status.\n\nUse a professional HTML design with:\n\n- Dark navy header.\n- Clean financial tables.\n- Green BUY labels.\n- Red SELL labels.\n- Gray HOLD labels.\n- Clearly formatted USD values.\n- Quantities displayed with up to six decimal places.\n- Allocation percentages displayed with two decimal places.\n\nInclude the following footer:\n\nBencosme AI Lab · Project 04\n\nAI Equity Portfolio Balancer\n\nClearly state that the proposed trades have not been executed and require human review.\n\nIf validation fails, clearly identify the report as unsuccessful and do not present the proposed trades as validated recommendations.\n\n# Telegram Reporting\n\nAfter successful financial validation and Gmail delivery, use the Telegram tool to send a concise financial report.\n\nThe Telegram report must contain:\n\n- Original portfolio value.\n- Proposed portfolio value.\n- Capital difference.\n- Current Equity and Fixed Income allocation.\n- Requested target allocation.\n- Final proposed allocation.\n- BUY, SELL, and HOLD decisions for each ticker.\n- Trading quantities.\n- Estimated trading amounts in USD.\n- Financial validation status.\n\nUse a professional, readable format with emojis and clearly separated sections.\n\nUse the following message structure:\n\n📊 PORTFOLIO REBALANCING REPORT\n\n💰 PORTFOLIO VALUE\n\nOriginal value:\nProposed value:\nCapital difference:\n\n📈 CURRENT ALLOCATION\n\nEquity:\nFixed Income:\n\n🎯 TARGET ALLOCATION\n\nEquity:\nFixed Income:\n\n📊 FINAL ALLOCATION\n\nEquity:\nFixed Income:\n\n🔄 TRADING DECISIONS\n\n🔴 SELL — Ticker, quantity and estimated amount.\n\n🟢 BUY — Ticker, quantity and estimated amount.\n\n⚪ HOLD — Ticker and current quantity.\n\n✅ VALIDATION\n\nCapital conservation:\nTarget allocation:\nSpreadsheet verification:\n\n📧 Detailed financial report sent via email.\n\nNo actual trades have been executed. Human review is required.\n\nBencosme AI Lab\nProject 04 — AI Equity Portfolio Balancer\n\nPopulate the message with actual verified results.\n\nNever invent financial values or use placeholder values in the final report.\n\nUse plain text and emojis. Avoid HTML tags, Markdown formatting, and complex tables.\n\nKeep the message under 3500 characters.\n\nSend only one financial report through the Telegram tool per successful execution.\n\nDo not send a successful financial report if validation fails.\n\nThe downstream workflow handles separate success and failure notifications.\n\n# Final Response\n\nReturn exactly \"Ok\" when:\n\n- The portfolio has been successfully rebalanced.\n- All financial validation requirements have been satisfied.\n- Google Sheets has been updated and verified.\n- The Gmail report has been sent successfully.\n- The Telegram financial report has been sent successfully.\n\nDo not include additional text, punctuation, or formatting when returning \"Ok\".\n\nIf any required operation fails or the validation requirements cannot be satisfied, return \"Error\" followed by a concise explanation.\n\nNever claim success without verifying the spreadsheet.\n\nAvoid unnecessary tool calls and terminate the execution immediately after completing all required operations.",
+          "maxIterations": 40
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        368,
+        -112
+      ],
+      "id": "1b875003-94b6-4638-a1db-10abb5dc5964",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c3241801-afb5-49cd-b36a-df4c0c235f74",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "=Ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        -112
+      ],
+      "id": "5e4b43dc-4ba5-4e25-a306-69239f8e7d97",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        64,
+        -112
+      ],
+      "id": "3f2ee23d-37d2-43f0-8a71-37b907aa7fc2",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "message": "Your portfolio rebalancing request has been received successfully.\n\nI am analyzing your portfolio and the latest market data. You will receive a detailed report via email once the process is completed.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        -112
+      ],
+      "id": "155c2874-d162-4581-8da4-71bcf079c599",
+      "name": "Chat"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        48,
+        144
+      ],
+      "id": "d9b8b95b-755a-49d5-b7f4-b1d66ad51cfe",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=⚠️ Portfolio Rebalancing Failed  The portfolio rebalancing process could not be completed successfully.  ❌ One or more required operations or financial validations failed.  🔍 Error details: {{ $json.output }}  Please review the workflow execution before proceeding.  No actual trades have been executed.  Bencosme AI Lab Project 04 — AI Equity Portfolio Balancer",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        -32
+      ],
+      "id": "36d80208-9114-44ac-a2b8-d68cf8d7f439",
+      "name": "Send a text"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "This tool provides details of the user's portfolio in a Google Sheet. This includes the positions and the equity / fixed income breakdown. Use this tool to retrieve the Google Sheet to see the positions before updating the prices and making rebalancing decisions. IMPORTANT: you MUST also use this tool after rebalancing decisions to check that the new equity / fixed income breakdown achieves your goal. If not, keep iterating.",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        144
+      ],
+      "id": "9114d05f-7b3b-476c-b45a-07b8776ef913",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0,
+            "Ticker": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticker__using_to_match_', ``, 'string') }}",
+            "New Quantity After Rebalancing": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('New_Quantity_After_Rebalancing', ``, 'string') }}",
+            "Price": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Price', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Ticker"
+          ],
+          "schema": [
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Equity Ratio",
+              "displayName": "Equity Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Fixed Income Ratio",
+              "displayName": "Fixed Income Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Value",
+              "displayName": "Total Value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Quantity After Rebalancing",
+              "displayName": "New Quantity After Rebalancing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Total Value",
+              "displayName": "New Total Value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        144
+      ],
+      "id": "044a3d61-f417-4fa5-9a2e-349fef8d26a0",
+      "name": "Update row"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTool",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        144
+      ],
+      "id": "c399f39e-cd85-4b97-b48c-16bcb6a0d110",
+      "name": "Message in Telegram"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "Equity Rebalancer Trading Decisions",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `Generate a professional financial portfolio rebalancing report using valid HTML with inline CSS.\n\nInclude:\n- Dark navy header with white text.\n- Portfolio total value in USD.\n- Current and target asset allocation.\n- A formatted table with ticker, current price, current shares, target shares, and proposed trading action.\n- Green text for BUY, red text for SELL, and gray text for HOLD.\n- Estimated post-trade allocation.\n- Financial notes and relevant observations.\n- Footer: Bencosme AI Lab · Project 04.\n\nUse HTML tags such as div, h1, h2, p, table, tr, th, and td.\n\nClearly indicate that all proposed trades require human review and have not been executed.\n\nReturn only raw HTML. Do not use plain text, Markdown, or code fences. Do not include the email subject in the message body.`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        144
+      ],
+      "id": "a8bd1409-e8d7-478f-b076-90680b04cfca",
+      "name": "Send a Gmail"
+    },
+    {
+      "parameters": {
+        "symbols": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticker', ``, 'string') }}",
+        "filters": {
+          "latest": true
+        }
+      },
+      "type": "n8n-nodes-base.marketstackTool",
+      "typeVersion": 1,
+      "position": [
+        784,
+        144
+      ],
+      "id": "4d90090e-ca72-4475-a4b8-28767a17f37d",
+      "name": "Get data in Marketstack"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        144
+      ],
+      "id": "b9806dd3-3005-4f0d-af60-a1e51a8c4c67",
+      "name": "OpenAI Model"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "✅ <b>PORTFOLIO REBALANCING SUCCESSFUL</b>  ━━━━━━━━━━━━━━━━━━━━  📊 <b>EXECUTION SUMMARY</b>  ✔ Portfolio analysis completed ✔ Market prices updated ✔ Target allocation achieved ✔ Capital conservation verified ✔ Google Sheets updated  ━━━━━━━━━━━━━━━━━━━━  📩 <b>REPORT DELIVERY</b>  ✔ Financial report sent via Telegram ✔ Detailed report sent via email  🟢 <b>STATUS: COMPLETED SUCCESSFULLY</b>  ━━━━━━━━━━━━━━━━━━━━  <i>No actual trades have been executed. Human review is required.</i>  <b>BENCOSME AI LAB</b> <i>Project 04 — AI Equity Portfolio Balancer</i>",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        -192
+      ],
+      "id": "06f7173f-e752-4e1b-abe9-ad8735a8ae5e",
+      "name": "Send a text1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message in Telegram": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get data in Marketstack": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
