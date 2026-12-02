@@ -29,6 +29,26 @@ An AI-powered conversational assistant featuring conversational memory, dynamic 
 - [Project Documentation](01-telegram-ai-assistant/)
 - [Video Demonstration](https://youtu.be/WxQPUe3yu2w)
 
+## Project 02 — AI Stock Market Assistant
+
+![Project 02](02-ai-stock-market-assistant/assets/cover.png)
+
+An AI-powered financial assistant that automates stock market data retrieval, Google Sheets portfolio updates, and conversational financial analysis.
+
+**Technologies:** n8n, OpenAI GPT-4.1-mini, Marketstack API, Google Sheets.
+
+**Key capabilities:**
+- AI agent orchestration and tool calling.
+- Automated end-of-day stock price updates.
+- Portfolio valuation and financial analysis.
+- Conversational memory.
+- External API integration.
+
+[View Project Documentation](./02-ai-stock-market-assistant/)
+
+[Watch Video Demonstration](https://youtu.be/iHkIn5Ty81A)
+
+---
 ## Technical Focus
 
 - AI Agent Development
