@@ -24,7 +24,7 @@ This repository showcases practical AI-powered automation projects, demonstratin
 
 An AI-powered conversational assistant featuring conversational memory, dynamic tool calling, and real-time information retrieval through Telegram.
 
-[![Telegram AI Assistant](01-telegram-ai-assistant/screenshots/workflow.png)](01-telegram-ai-assistant/)
+[![Telegram AI Assistant](01-telegram-ai-assistant/assets/cover.png)](01-telegram-ai-assistant/)
 
 - [Project Documentation](01-telegram-ai-assistant/)
 - [Video Demonstration](https://youtu.be/WxQPUe3yu2w)

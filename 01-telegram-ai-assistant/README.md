@@ -1,6 +1,6 @@
 
 # Project 01 — Telegram AI Assistant
-
+![Project Cover](assets/cover.png)
 ![n8n](https://img.shields.io/badge/n8n-Workflow_Automation-EA4B71)
 ![OpenAI](https://img.shields.io/badge/OpenAI-GPT--5_mini-412991)
 ![Telegram](https://img.shields.io/badge/Telegram-Bot_API-26A5E4)
