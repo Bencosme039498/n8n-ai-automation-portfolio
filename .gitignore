@@ -1,0 +1,29 @@
+
+# Local video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Environment variables
+.env
+.env.*
+
+# Credentials and secrets
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+.cursor/
+
+# Temporary files
+*.tmp
+*.log
