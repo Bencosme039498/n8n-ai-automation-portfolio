@@ -49,6 +49,26 @@ An AI-powered financial assistant that automates stock market data retrieval, Go
 [Watch Video Demonstration](https://youtu.be/iHkIn5Ty81A)
 
 ---
+## Project 03 — AI Slack Assistant
+
+[![AI Slack Assistant](03-slack-ai-assistant/assets/cover.png)](03-slack-ai-assistant/README.md)
+
+An intelligent conversational AI assistant integrated with Slack, powered by OpenAI GPT-5 mini and orchestrated through n8n.
+
+### Key Features
+
+- Slack API Integration
+- Conversational Memory
+- Context-Aware AI Responses
+- Date & Time Tool
+- Business Productivity Assistance
+- Multilingual Support
+
+**Technologies:** n8n · Slack · OpenAI GPT-5 mini · Simple Memory
+
+[View Project](03-slack-ai-assistant/README.md) | [Watch Video Demo](https://youtu.be/nr_cJl5k_XY)
+
+---
 ## Technical Focus
 
 - AI Agent Development
